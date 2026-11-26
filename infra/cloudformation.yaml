@@ -1,0 +1,70 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Zero-Cost Enterprise Video KYC Cloud Infrastructure (AWS Free Tier Compliant)
+  Provisions Encrypted S3 Vault, DynamoDB Session Table with TTL, and Static Web Hosting.
+
+Parameters:
+  ProjectPrefix:
+    Type: String
+    Default: video-kyc-prod
+
+Resources:
+  # 1. Encrypted KYC Biometric & Document Vault (5GB Free Tier)
+  KYCVaultBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${ProjectPrefix}-vault-${AWS::AccountId}'
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: AutoArchiveOldAudits
+            Status: Enabled
+            ExpirationInDays: 365
+
+  # 2. Frontend Static Web Hosting Bucket
+  FrontendHostingBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${ProjectPrefix}-web-${AWS::AccountId}'
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  # 3. Distributed Session State Table (25GB Always Free Tier)
+  KYCSessionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${ProjectPrefix}-sessions'
+      AttributeDefinitions:
+        - AttributeName: session_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: session_id
+          KeyType: HASH
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
+      TimeToLiveSpecification:
+        AttributeName: ttl_epoch
+        Enabled: true
+
+Outputs:
+  VaultBucketName:
+    Description: Encrypted S3 bucket for KYC documents and selfies
+    Value: !Ref KYCVaultBucket
+  FrontendBucketName:
+    Description: S3 bucket for static React frontend build
+    Value: !Ref FrontendHostingBucket
+  DynamoTableName:
+    Description: DynamoDB table for distributed session state
+    Value: !Ref KYCSessionsTable

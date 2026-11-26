@@ -1,0 +1,33 @@
+# ==============================================================================
+# Enterprise Video KYC Platform - Backend Dependencies
+# Designed for Zero-Cost Hybrid Cloud Architecture (FastAPI + Gemini + AWS)
+# ==============================================================================
+
+# Core Web Framework & ASGI Server
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+python-multipart==0.0.9
+httpx==0.27.0
+
+# Data Validation & Configuration Management
+pydantic==2.7.4
+pydantic-settings==2.3.4
+python-dotenv==1.0.1
+
+# Multimodal AI & Agent Orchestration
+google-generativeai>=0.8.0
+
+# Computer Vision & Biometric Image Processing
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+pillow==10.3.0
+
+# Identity Verification, Fuzzy Matching & Vector PDF Dossiers
+rapidfuzz==3.9.3
+reportlab==5.1.2
+
+# AWS Cloud Integration (S3 Vault, DynamoDB State, Parameter Store)
+boto3==1.34.131
+
+# Security & Tamper-Evident Audit Signatures
+cryptography==42.0.8

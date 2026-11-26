@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  # Multi-Agent Backend Service
+  kyc-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: video-kyc-backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=production
+      - DEBUG=false
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - AWS_REGION=ap-south-1
+      - USE_MOCK_AWS=true
+    volumes:
+      - kyc_vault:/app/storage/vault
+
+volumes:
+  kyc_vault:
+    driver: local

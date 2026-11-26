@@ -1,0 +1,30 @@
+# Environment & Secrets (NEVER commit API keys or AWS credentials)
+.env
+backend/.env
+*.pem
+*.key
+
+# Local KYC PII Vault & Storage & Large Auto-Downloaded ONNX Weights
+storage/
+backend/storage/
+backend/models/*.onnx
+*.onnx
+
+# Python Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+*.egg-info/
+
+# Frontend Dependencies & Build Outputs
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+
+# Logs & OS Files
+*.log
+.DS_Store
+Thumbs.db
